@@ -1,0 +1,8 @@
+{
+    "dart.flutterHotReloadOnSave": true,
+    "dart.flutterHotRestartOnSave": false,
+    "dart.debugExternalPackageLibraries": true,
+    "dart.debugSdkLibraries": false,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+}

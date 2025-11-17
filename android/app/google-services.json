@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "352937970788",
+    "project_id": "dishbudget-86559",
+    "storage_bucket": "dishbudget-86559.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352937970788:android:6e58152c5dc913e133e371",
+        "android_client_info": {
+          "package_name": "com.example.primera_flut"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNVGMvfvIsDc60T-wpUy52lUcwe8fJu5w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

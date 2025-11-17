@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Función helper para verificar si el usuario es administrador
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'EJZunCRYXBUgmVIn1eqElKKeTS32';
+    }
+    
+    // Función helper para verificar si el usuario es dueño del documento
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Regla para la colección de ingredientes
+    match /ingredientes/{ingredienteId} {
+      // Permitir lectura si:
+      // - El usuario es el dueño del ingrediente, O
+      // - El usuario es administrador
+      allow read: if request.auth != null && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      
+      // Permitir crear si:
+      // - El usuario está autenticado y el userId coincide, O
+      // - El usuario es administrador
+      allow create: if request.auth != null && 
+                       request.resource.data.keys().hasAll(['nombre', 'precio', 'categoria', 'unidad', 'userId']) &&
+                       (request.resource.data.userId == request.auth.uid || isAdmin());
+      
+      // Permitir actualizar si:
+      // - El usuario es el dueño del ingrediente, O
+      // - El usuario es administrador
+      allow update: if request.auth != null && 
+                       (resource.data.userId == request.auth.uid || isAdmin());
+      
+      // Permitir eliminar si:
+      // - El usuario es el dueño del ingrediente, O
+      // - El usuario es administrador
+      allow delete: if request.auth != null && 
+                       (resource.data.userId == request.auth.uid || isAdmin());
+    }
+    
+    // Regla para email_verifications (ya existente según las imágenes)
+    match /email_verifications/{uid} {
+      allow read, write: if request.time < timestamp.date(2025, 10, 25);
+    }
+  }
+}

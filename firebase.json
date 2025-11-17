@@ -1,0 +1,42 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "dishbudget-86559",
+          "appId": "1:352937970788:android:6e58152c5dc913e133e371",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "dishbudget-86559",
+          "configurations": {
+            "android": "1:352937970788:android:6e58152c5dc913e133e371",
+            "ios": "1:352937970788:ios:6d06398c807a80a733e371",
+            "macos": "1:352937970788:ios:6d06398c807a80a733e371",
+            "web": "1:352937970788:web:aa56055b8e7c860133e371",
+            "windows": "1:352937970788:web:70297eb1f1c0e35e33e371"
+          }
+        }
+      }
+    }
+  }
+}
