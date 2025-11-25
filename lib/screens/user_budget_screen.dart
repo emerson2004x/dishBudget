@@ -801,14 +801,21 @@ class _CalculadoraIngredientesState extends State<CalculadoraIngredientes> {
                                 ),
                                 title: Text(ingrediente['nombre']),
                                 subtitle: Text('${formatearPesos((ingrediente['precio'] ?? 0).toDouble())} / ${obtenerSimboloUnidad(ingrediente['unidad'])}'),
-                                trailing: ElevatedButton.icon(
-                                  onPressed: () => _mostrarDialogoCantidad(ingrediente),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color.fromARGB(255, 243, 33, 33),
-                                    foregroundColor: Colors.white,
+                                trailing: SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: ElevatedButton(
+                                    onPressed: () => _mostrarDialogoCantidad(ingrediente),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color.fromARGB(255, 243, 33, 33),
+                                      foregroundColor: Colors.white,
+                                      padding: EdgeInsets.zero,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    child: const Icon(Icons.add, size: 20),
                                   ),
-                                  icon: const Icon(Icons.add, size: 16),
-                                  label: Text('Agregar'),
                                 ),
                                 onTap: () => _mostrarDialogoCantidad(ingrediente),
                               ),
@@ -834,8 +841,10 @@ class _CalculadoraIngredientesState extends State<CalculadoraIngredientes> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
                         children: [
                           _buildOperationButton('+', 'Sumar'),
                           _buildOperationButton('-', 'Restar'),
@@ -844,8 +853,10 @@ class _CalculadoraIngredientesState extends State<CalculadoraIngredientes> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
                         children: [
                           ElevatedButton.icon(
                             onPressed: _calcularPorcentaje,
